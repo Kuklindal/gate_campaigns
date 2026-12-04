@@ -28,8 +28,10 @@ if [[ ! -e .env && ! -L .env ]]; then
 fi
 .venv/bin/python main.py --check-config
 
-if ! loginctl enable-linger "$(id -un)"; then
-    printf 'Включите lingering командой sudo loginctl enable-linger %q и повторите установку.\n' "$(id -un)" >&2
+service_user=$(id -un)
+linger=$(loginctl show-user "$service_user" -p Linger --value 2>/dev/null || true)
+if [[ "$linger" != yes ]] && ! loginctl enable-linger "$service_user"; then
+    printf 'Включите lingering командой sudo loginctl enable-linger %q и повторите установку.\n' "$service_user" >&2
     exit 1
 fi
 
