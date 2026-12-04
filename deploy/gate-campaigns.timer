@@ -1,0 +1,11 @@
+[Unit]
+Description=Daily Gate P2P campaign check
+
+[Timer]
+OnCalendar=*-*-* 09:00:00 Asia/Krasnoyarsk
+AccuracySec=1s
+Persistent=true
+Unit=gate-campaigns.service
+
+[Install]
+WantedBy=timers.target

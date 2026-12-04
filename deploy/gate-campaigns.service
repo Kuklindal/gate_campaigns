@@ -1,0 +1,11 @@
+[Unit]
+Description=Gate P2P Campaign Monitor
+
+[Service]
+Type=oneshot
+ExecStart=:"@PROJECT_DIR@/.venv/bin/python" "@PROJECT_DIR@/main.py"
+Environment=PYTHONUNBUFFERED=1
+Environment=PYTHONUTF8=1
+UMask=0077
+StandardOutput=journal
+StandardError=journal
